@@ -1,0 +1,95 @@
+<app-header backButton="/home" title="Estudio"></app-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <!-- Columna para formulario de generación de imagen -->
+      <ion-col sizeLg="6" sizeMd="6" sizeSm="12" size="6">
+        <ion-item>
+          <ion-label class="title-item">
+            Generar <br />
+            imágenes
+          </ion-label>
+          <ion-button (click)="randomPromt()" fill="outline" shape="round">
+            Sorpresa
+          </ion-button>
+        </ion-item>
+
+        <!-- Formulario para ingresar el nombre y el detalle del prompt -->
+        <form [formGroup]="form" (ngSubmit)="submit()" (keyup.enter)="submit()">
+          <ion-item class="input-item">
+            <ion-label position="floating">Tu nombre</ion-label>
+            <ion-input formControlName="name" placeholder="Gabriel"></ion-input>
+            <ion-button fill="clear" slot="end" (click)="clearname()">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+
+          <ion-item class="input-item">
+            <ion-label position="floating">Detalle</ion-label>
+            <ion-input auto-grow="true" formControlName="prompt" placeholder="Oso polar"></ion-input>
+            <ion-button fill="clear" slot="end" (click)="clearPrompt()">
+              <ion-icon name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+
+          <!-- Botón para generar la imagen -->
+          <div class="ion-text-center">
+            <ion-button [disabled]="form.invalid" type="submit" shape="round">
+              Generar
+              <ion-icon slot="end" name="images-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </form>
+      </ion-col>
+
+      <!-- Columna para mostrar las publicaciones -->
+      <ion-col sizeLg="6" sizeMd="6" sizeSm="12" size="6">
+        <ion-item>
+          <ion-label class="title-item">
+            Mis publicaciones
+          </ion-label>
+        </ion-item>
+
+        <!-- Muestra las publicaciones del usuario -->
+        <ion-grid *ngIf="userPosts.length > 0">
+          <ion-row>
+            <ion-col *ngFor="let p of userPosts" (click)="showPostDetail(p)">
+              <p>{{ p.prompt }}</p>
+              <ion-row>
+                <ion-col *ngFor="let image of p.images" size="3">
+                  <img [src]="image" alt="Generated Image" class="generated-image" />
+                </ion-col>
+              </ion-row>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <ion-item *ngIf="defaultPosts.length > 0">
+          <ion-label class="title-item">
+            Publicaciones predeterminadas
+          </ion-label>
+        </ion-item>
+
+        <!-- Muestra las publicaciones predeterminadas -->
+        <ion-grid *ngIf="defaultPosts.length > 0">
+          <ion-row>
+            <ion-col *ngFor="let p of defaultPosts" (click)="showPostDetail(p)">
+              <p>{{ p.prompt }}</p>
+              <ion-row>
+                <ion-col *ngFor="let image of p.images" size="3">
+                  <img [src]="image" alt="Default Image" class="generated-image" />
+                </ion-col>
+              </ion-row>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Imagen generada -->
+  <ion-item *ngIf="imageUrl">
+    <img [src]="imageUrl" alt="Generated Image" class="generated-image" />
+  </ion-item>
+</ion-content>

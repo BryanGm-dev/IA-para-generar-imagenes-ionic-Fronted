@@ -1,0 +1,60 @@
+<app-header isModal="True" title="Publicidad" backButton="/home"></app-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row>
+      <!-- Contenido principal -->
+      <ion-col sizeLg="6" sizeMd="12" sizeSm="12" size="12">
+        
+        <!-- Título con botón de copiar -->
+        <ion-item class="ion-hide-md-up prompt-item">
+          <ion-label>{{ post.prompt }}</ion-label>
+          <ion-button (click)="copyPromptTopClipboard()"> <!-- Cambiado aquí -->
+            <ion-icon name="clipboard-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <h1 class="d-flex-center ion-hide-md-down">
+          {{ post.prompt }}
+          <ion-button (click)="copyPromptTopClipboard()" class="ion-margin" color="dark" fill="outline"> <!-- Cambiado aquí -->
+            <ion-icon slot="start" name="clipboard-outline"></ion-icon>
+          </ion-button>
+        </h1>
+        <div class="user">Creado por {{ post.name }}</div>
+      </ion-col>
+
+      <!-- Imágenes -->
+      <ion-col sizeLg="6" sizeMd="12" sizeSm="12" size="12">
+        <ion-grid class="images-wrapper">
+          <ion-row>
+            <ion-col size="12">
+              <img [src]="selectedImage" width="100%">
+            </ion-col>
+            <ion-col class="click" (click)="selectedImage = image" *ngFor="let image of post.images" size="3">
+              <img [ngClass]="{'selected': selectedImage == image}" [src]="image">
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <!-- Botones de acción -->
+        <div class="d-flex-center ion-text-center">
+          <ion-button (click)="saveImages()" class="submit-btn" color="tertiary" shape="round">
+            {{ platform.is('capacitor') ? 'Compartir' : 'Guardar' }}
+            <ion-icon slot="end" [name]="platform.is('capacitor') ? 'share-social-outline' : 'arrow-down-circle-outline'"></ion-icon>
+          </ion-button>
+
+          <!-- Botón de "Editar" con función para modal o redirección -->
+          <ion-button (click)="editPost()" shape="round">
+            Editar
+            <ion-icon slot="end" name="create-outline"></ion-icon>
+          </ion-button>
+
+          <ion-button (click)="deleteSelectedImage()" color="danger" shape="round">
+            Eliminar Imagen
+            <ion-icon slot="end" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

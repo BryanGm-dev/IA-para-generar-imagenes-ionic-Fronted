@@ -1,0 +1,70 @@
+<app-header title="Inicio"></app-header>
+
+<ion-content>
+
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="ion-padding-horizontal">
+    <h1>Bienvenido/a</h1>
+    <h4>Genera <strong>imágenes creativas</strong><br> con solo escribir una descripción</h4>
+  </div>
+
+  <!-- Mis Publicaciones -->
+  <div *ngIf="userPosts.length">
+    <h3>Mis Publicaciones</h3>
+    <ion-grid>
+      <ion-row>
+        <ion-col class="click" (click)="showPostDetail(p)" 
+                 size-lg="3" size-md="3" size-sm="6" size="9" 
+                 *ngFor="let p of userPosts; index as i">
+          <ion-avatar>
+            <img [src]="p.images[0]" />
+          </ion-avatar>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Publicaciones Predeterminadas -->
+  <div *ngIf="defaultPosts.length">
+    <h3>Publicaciones Predeterminadas</h3>
+    <ion-grid>
+      <ion-row>
+        <ion-col class="click" (click)="showPostDetail(p)" 
+                 size-lg="3" size-md="3" size-sm="6" size="9" 
+                 *ngFor="let p of defaultPosts; index as i">
+          <ion-avatar>
+            <img [src]="p.images[0]" />
+          </ion-avatar>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Sin publicaciones -->
+  <div class="empty" *ngIf="!userPosts.length && !defaultPosts.length && !loading">
+    <ion-icon name="images-outline"></ion-icon>
+    <h4>No hay publicaciones</h4>
+  </div>
+
+  <!-- Cargando -->
+  <ion-grid *ngIf="loading">
+    <ion-row>
+      <ion-col size-lg="3" size-md="3" size-sm="6" size="9"
+               *ngFor="let p of [1,1,1,1,1,1]; index as i">
+        <ion-avatar>
+          <ion-skeleton-text animated style="width: 100%; height: 100%;"></ion-skeleton-text>
+        </ion-avatar>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button>
+      <ion-icon name="add" routerLink="/create-images"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

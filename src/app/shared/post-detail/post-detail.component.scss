@@ -1,0 +1,47 @@
+img{
+    border-radius: 10px;
+
+    &.selected{
+        border: 3px solid var(--ion-color-primary);
+    }
+}
+
+.images-wrapper{
+    width: 35vw;
+}
+
+@media screen and (max-width: 767px){
+
+    .images-wrapper{
+        width: 100%;
+    }
+
+} 
+
+
+@media screen and (max-width: 767px){
+
+    .images-wrapper{
+        width: 85vw;
+    }
+
+} 
+
+h1{
+    font-size: 5vw;
+    line-height: 4.5vw;
+    padding: 20px;
+}
+.user{
+    font-size: 14px;
+    padding-top: 15px;
+    text-align: center;
+}
+
+.prompt-item{
+    border-width: 100%s;
+    border-color: var(--ion-color-medium);
+    border-style: solid;
+    border-radius: 10px;
+    margin-top: 10px;
+}
